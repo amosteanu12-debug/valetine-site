@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Întrebare pentru tine 💘</title>
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#ffe3ec;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --accent:#ff4d8d;
+      --accent2:#ff7aa8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans";
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 10%, var(--bg1), transparent),
+                  radial-gradient(1200px 800px at 80% 90%, var(--bg2), transparent),
+                  linear-gradient(135deg, #fff, #ffe9f2);
+      overflow:hidden;
+      padding:24px;
+    }
+    .card{
+      width:min(560px, 100%);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid #ffffff70;
+      border-radius:24px;
+      box-shadow: 0 20px 60px #00000012;
+      padding:28px;
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(26px, 4vw, 36px);
+      letter-spacing:-0.02em;
+    }
+    p{
+      margin:0 0 18px;
+      font-size:clamp(15px, 2.2vw, 18px);
+      line-height:1.5;
+      opacity:.9;
+    }
+    .btn{
+      border:none;
+      padding:14px 18px;
+      border-radius:16px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:16px;
+      transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+      box-shadow: 0 14px 30px #ff4d8d25;
+      color:white;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn:hover{ filter:saturate(1.05); box-shadow: 0 18px 36px #ff4d8d35; }
+
+    .msg{
+      margin-top:18px;
+      padding:16px;
+      border-radius:18px;
+      background:#ffffffb0;
+      border:1px solid #ffffff80;
+      display:none;
+      animation: pop .35s ease;
+    }
+    .msg.show{ display:block; }
+    @keyframes pop{
+      from{ transform: translateY(8px) scale(.98); opacity:0; }
+      to{ transform: translateY(0) scale(1); opacity:1; }
+    }
+
+    /* Inimioare */
+    .heart{
+      position:absolute;
+      left: var(--x);
+      top: 110%;
+      font-size: var(--s);
+      opacity: .85;
+      transform: translate(-50%, 0);
+      animation: floatUp var(--d) ease-in forwards;
+      z-index:1;
+      pointer-events:none;
+      filter: drop-shadow(0 10px 10px #ff4d8d25);
+    }
+    @keyframes floatUp{
+      0%{ transform: translate(-50%, 0) scale(1); opacity:0; }
+      10%{ opacity:.9; }
+      100%{ transform: translate(calc(-50% + var(--drift)), -140vh) scale(1.15); opacity:0; }
+    }
+
+    .tiny{
+      margin-top:12px;
+      font-size:13px;
+      opacity:.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hei, iubirea mea Denisa 💖</h1>
+    <p>Am o mica intrebare...:</p>
+    <h1>Vrei să fii Valentine’s-ul meu? 🥰</h1>
+
+    <button class="btn" id="yesBtn">DAA! 💘</button>
+
+    <div class="msg" id="msgBox">
+      <h2 style="margin:0 0 8px;">Yeeey! 😍</h2>
+      <p style="margin:0;">
+       Iti multumesc mult ca existi in viata mea,tin foarte mult la tine si voi fi aici indiferent
+       Esti o fata speciala pentru mine si imi doresc din tot sufletul sa reusim sa evoluam impreuna, 
+ ai o mentalitate deosebita si ador absolut totul la tine.Ma rog pentru binele tau iar zambetul tau imi face automat
+ziua mai frumoasa
+      </p>
+      <div class="tiny">Apasă încă o dată pe buton dacă vrei mai multe inimioare 😄</div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const msgBox = document.getElementById("msgBox");
+
+    function spawnHearts(count = 18){
+      const hearts = ["💖","💘","💗","💕","❤️","💝"];
+      for(let i=0;i<count;i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+
+        const x = Math.random()*100;                 // vw
+        const size = 18 + Math.random()*18;          // px
+        const duration = 2.6 + Math.random()*1.8;    // s
+        const drift = (-60 + Math.random()*120) + "px";
+
+        h.style.setProperty("--x", x + "vw");
+        h.style.setProperty("--s", size + "px");
+        h.style.setProperty("--d", duration + "s");
+        h.style.setProperty("--drift", drift);
+
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), (duration*1000) + 200);
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      msgBox.classList.add("show");
+      spawnHearts(22);
+    });
+  </script>
+</body>
+</html>
